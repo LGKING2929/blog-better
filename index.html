@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Day in the UAE</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;700;900&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   ROOT VARIABLES & RESET
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --gold-deep:    #8B5E1A;
+  --gold-mid:     #C8902A;
+  --gold-light:   #E8B84B;
+  --gold-pale:    #F5D78E;
+  --gold-cream:   #FBF0D0;
+  --white-warm:   #FFFDF7;
+  --white-soft:   #FFF8EC;
+  --amber:        #D4850A;
+  --bronze:       #A0621A;
+  --sand:         #E8C97A;
+  --sand-dark:    #C4924A;
+  --purple-eve:   #2D1B5E;
+  --purple-mid:   #4A2C8A;
+  --purple-light: #7B52C2;
+  --purple-star:  #9B72E8;
+  --dusk-orange:  #D4580A;
+  --dusk-red:     #8B2A0A;
+  --sky-morning:  #FDE8B0;
+  --sky-noon:     #FBD070;
+  --sky-eve:      #1A0D36;
+  --text-main:    #3A2010;
+  --text-body:    #5A3820;
+  --text-muted:   #8B6840;
+  --text-light:   #C49A5A;
+  --card-bg:      rgba(255, 248, 230, 0.92);
+  --shadow-gold:  0 8px 40px rgba(139, 94, 26, 0.25);
+  --shadow-deep:  0 20px 80px rgba(100, 50, 0, 0.35);
+  --font-display: 'Cinzel', serif;
+  --font-serif:   'Playfair Display', serif;
+  --font-body:    'Cormorant Garamond', serif;
+  --font-text:    'Lora', serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-text);
+  background: #0A0408;
+  color: var(--text-main);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ============================================================
+   SCROLLBAR STYLING
+   ============================================================ */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--gold-deep); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gold-light), var(--gold-mid));
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--gold-pale); }
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+  height: 72px;
+  background: linear-gradient(180deg, rgba(15,8,2,0.95) 0%, rgba(15,8,2,0.7) 100%);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(200, 144, 42, 0.3);
+  transition: all 0.4s ease;
+}
+
+.navbar::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), var(--gold-mid), var(--gold-light), transparent);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: var(--gold-light);
+  text-transform: uppercase;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo .logo-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--gold-light);
+  border-radius: 50%;
+  animation: pulse-dot 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.6); opacity: 0.5; }
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(232, 184, 75, 0.7);
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.3s;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold-light);
+  transition: width 0.4s ease;
+}
+
+.nav-links a:hover { color: var(--gold-pale); }
+.nav-links a:hover::after { width: 100%; }
+
+/* ============================================================
+   HERO SECTION — MORNING
+   ============================================================ */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* SKY GRADIENT — MORNING */
+.hero-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #1A0D04 0%,
+    #3D1F08 8%,
+    #7A3D10 18%,
+    #C4640A 28%,
+    #E8921A  38%,
+    #F5C040 50%,
+    #FAD878 62%,
+    #FDE8A8 75%,
+    #FFF0C8 88%,
+    #FFFAE0 100%
+  );
+}
+
+/* SUN GLOW */
+.sun-glow {
+  position: absolute;
+  bottom: 35%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFFDE0 0%, #FAE040 30%, #F5B820 55%, rgba(232,144,26,0) 80%);
+  filter: blur(8px);
+  animation: sun-rise 3s ease-out forwards, sun-pulse 6s ease-in-out 3s infinite;
+  opacity: 0;
+}
+
+@keyframes sun-rise {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(60px); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+@keyframes sun-pulse {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50%       { transform: translateX(-50%) scale(1.1); }
+}
+
+/* HORIZON GLOW */
+.horizon-glow {
+  position: absolute;
+  bottom: 30%;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: radial-gradient(ellipse 60% 100% at 50% 100%, rgba(245,192,64,0.6) 0%, transparent 100%);
+}
+
+/* STARS */
+.stars-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle var(--dur, 3s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: var(--min-op, 0.2); transform: scale(1); }
+  50%       { opacity: var(--max-op, 1);   transform: scale(1.4); }
+}
+
+/* FLOATING PARTICLES */
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(245, 192, 64, 0.6);
+  animation: float-particle var(--dur, 8s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes float-particle {
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0.6; }
+  33%  { transform: translateY(-40px) translateX(15px) scale(1.2); opacity: 0.9; }
+  66%  { transform: translateY(-20px) translateX(-10px) scale(0.8); opacity: 0.4; }
+  100% { transform: translateY(0) translateX(0) scale(1); opacity: 0.6; }
+}
+
+/* ============================================================
+   DUBAI SKYLINE SVG SPRITE
+   ============================================================ */
+.skyline-wrapper {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 55%;
+  pointer-events: none;
+}
+
+.skyline-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Ground layer */
+.ground-layer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 15%;
+  background: linear-gradient(180deg, #C4924A 0%, #A07020 50%, #8B5E10 100%);
+}
+
+/* ROAD */
+.road-layer {
+  position: absolute;
+  bottom: 8%;
+  left: 0;
+  right: 0;
+  height: 6%;
+  background: linear-gradient(180deg, #4A3820 0%, #3A2810 100%);
+  overflow: hidden;
+}
+.road-line {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--gold-mid) 0px, var(--gold-mid) 40px, transparent 40px, transparent 80px);
+  width: 200%;
+  animation: road-scroll 4s linear infinite;
+  opacity: 0.6;
+}
+@keyframes road-scroll {
+  0%   { transform: translateY(-50%) translateX(0); }
+  100% { transform: translateY(-50%) translateX(-50%); }
+}
+
+/* ============================================================
+   HERO TEXT OVERLAY
+   ============================================================ */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 0 40px 80px;
+  width: 100%;
+  max-width: 900px;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  opacity: 0;
+  animation: fade-up 0.8s ease 0.5s forwards;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(54px, 8vw, 100px);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.9;
+  color: var(--gold-deep);
+  text-shadow:
+    0 2px 4px rgba(139,94,26,0.3),
+    0 0 60px rgba(245,192,64,0.5),
+    0 0 120px rgba(245,192,64,0.2);
+  opacity: 0;
+  animation: fade-up 1s ease 0.8s forwards;
+  margin-bottom: 8px;
+}
+
+.hero-title .word-uae {
+  display: block;
+  font-size: clamp(72px, 11vw, 140px);
+  font-style: normal;
+  font-weight: 900;
+  color: var(--gold-light);
+  letter-spacing: 10px;
+  text-shadow:
+    0 0 30px rgba(232,184,75,0.8),
+    0 0 80px rgba(232,184,75,0.4),
+    2px 2px 0 rgba(139,94,26,0.5);
+}
+
+.hero-subtitle {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-style: italic;
+  color: rgba(139, 94, 26, 0.85);
+  letter-spacing: 2px;
+  opacity: 0;
+  animation: fade-up 0.8s ease 1.2s forwards;
+  margin-top: 20px;
+}
+
+.hero-divider {
+  width: 120px;
+  height: 2px;
+  margin: 24px auto;
+  background: linear-gradient(90deg, transparent, var(--gold-mid), transparent);
+  opacity: 0;
+  animation: fade-in 0.8s ease 1.5s forwards;
+}
+
+.scroll-cue {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  animation: fade-in 1s ease 2s forwards;
+}
+
+.scroll-cue span {
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold-mid);
+}
+
+.scroll-arrow {
+  width: 24px;
+  height: 24px;
+  border-right: 2px solid var(--gold-mid);
+  border-bottom: 2px solid var(--gold-mid);
+  transform: rotate(45deg);
+  animation: bounce-arrow 2s ease-in-out infinite;
+}
+@keyframes bounce-arrow {
+  0%, 100% { transform: rotate(45deg) translateY(0); }
+  50%       { transform: rotate(45deg) translateY(6px); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ============================================================
+   SECTION WRAPPER + ORNAMENTAL DIVIDERS
+   ============================================================ */
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.divider-line {
+  flex: 1;
+  max-width: 200px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-mid), transparent);
+}
+
+.divider-gem {
+  width: 10px;
+  height: 10px;
+  background: var(--gold-light);
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px rgba(232,184,75,0.6);
+}
+
+.divider-gem-small {
+  width: 6px;
+  height: 6px;
+  background: var(--gold-mid);
+  transform: rotate(45deg);
+  opacity: 0.6;
+}
+
+/* ============================================================
+   BLOG SECTIONS — SHARED
+   ============================================================ */
+.blog-section {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.section-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 120px 80px;
+}
+
+/* Section number ornament */
+.section-number {
+  font-family: var(--font-display);
+  font-size: 180px;
+  font-weight: 900;
+  position: absolute;
+  top: 60px;
+  right: -20px;
+  line-height: 1;
+  letter-spacing: -10px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.06;
+  color: var(--gold-light);
+}
+
+/* Section label */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.section-label-line {
+  width: 40px;
+  height: 1px;
+  background: var(--gold-mid);
+}
+
+/* Section headings */
+.section-heading {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.05;
+  margin-bottom: 36px;
+  position: relative;
+}
+
+.section-heading::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  margin-top: 20px;
+  background: linear-gradient(90deg, var(--gold-mid), var(--gold-light));
+  border-radius: 2px;
+}
+
+/* Body text */
+.section-body {
+  font-family: var(--font-text);
+  font-size: 18px;
+  line-height: 1.9;
+  font-weight: 400;
+  max-width: 640px;
+}
+
+.section-body p {
+  margin-bottom: 1.5em;
+}
+
+.section-body strong {
+  font-weight: 600;
+  color: var(--gold-deep);
+}
+
+/* Section layout — two columns */
+.section-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.section-layout.reverse {
+  direction: rtl;
+}
+.section-layout.reverse > * {
+  direction: ltr;
+}
+
+/* ============================================================
+   SPRITE SCENE PANELS
+   ============================================================ */
+.sprite-panel {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.sprite-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  border: 1px solid rgba(200,144,42,0.4);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.sprite-panel::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 6px;
+  border: 1px solid rgba(200,144,42,0.15);
+  pointer-events: none;
+}
+
+.sprite-scene {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Panel caption */
+.panel-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px 24px;
+  background: linear-gradient(0deg, rgba(20,10,0,0.85) 0%, transparent 100%);
+  z-index: 5;
+}
+
+.panel-caption-text {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-pale);
+}
+
+/* ============================================================
+   MORNING SECTION
+   ============================================================ */
+#morning {
+  background: linear-gradient(
+    175deg,
+    #FFF8E0 0%,
+    #FDE8A8 15%,
+    #FAD060 30%,
+    #F5B820 45%,
+    #E8921A 60%,
+    #C4700A 75%,
+    #9A4E08 90%,
+    #7A3808 100%
+  );
+}
+
+#morning .section-heading {
+  font-size: clamp(40px, 4vw, 64px);
+  color: var(--gold-deep);
+  text-shadow: 0 2px 20px rgba(139,94,26,0.2);
+}
+
+#morning .section-body {
+  color: var(--text-body);
+}
+
+/* Morning mist effect */
+#morning::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 30%;
+  background: linear-gradient(0deg, rgba(255,255,220,0.4) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Morning decorative circles */
+.morning-orbs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.morning-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  animation: orb-float var(--dur, 10s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+@keyframes orb-float {
+  from { transform: translate(0, 0); }
+  to   { transform: translate(var(--tx, 20px), var(--ty, -20px)); }
+}
+
+/* ============================================================
+   AFTERNOON SECTION
+   ============================================================ */
+#afternoon {
+  background: linear-gradient(
+    180deg,
+    #C4700A 0%,
+    #D4850A 12%,
+    #E89A1A 25%,
+    #D4780A 40%,
+    #BE6008 55%,
+    #AA5008 70%,
+    #8B3E08 85%,
+    #6A2E06 100%
+  );
+}
+
+#afternoon .section-heading {
+  font-size: clamp(40px, 4vw, 64px);
+  color: #FDE8A0;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+}
+
+#afternoon .section-body {
+  color: rgba(253, 232, 160, 0.9);
+}
+
+#afternoon .section-body strong {
+  color: var(--gold-pale);
+}
+
+#afternoon .section-label { color: rgba(253,232,160,0.6); }
+#afternoon .section-heading::after {
+  background: linear-gradient(90deg, var(--gold-pale), var(--gold-cream));
+}
+
+/* Heat shimmer */
+.heat-shimmer {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(255,200,50,0.02) 2px,
+    rgba(255,200,50,0.02) 4px
+  );
+  animation: shimmer 0.5s linear infinite;
+  pointer-events: none;
+}
+@keyframes shimmer {
+  from { transform: translateY(0); }
+  to   { transform: translateY(4px); }
+}
+
+/* ============================================================
+   EVENING SECTION
+   ============================================================ */
+#evening {
+  background: linear-gradient(
+    180deg,
+    #4A2060 0%,
+    #341550 15%,
+    #220D3C 28%,
+    #180826 40%,
+    #120518 55%,
+    #0D0312 70%,
+    #080108 85%,
+    #040006 100%
+  );
+}
+
+#evening .section-number { color: var(--purple-star); opacity: 0.08; }
+#evening .section-label { color: rgba(155,114,232,0.6); }
+#evening .section-label-line { background: var(--purple-star); }
+
+#evening .section-heading {
+  font-size: clamp(40px, 4vw, 64px);
+  color: var(--purple-star);
+  text-shadow:
+    0 0 30px rgba(155,114,232,0.4),
+    0 0 80px rgba(155,114,232,0.2);
+}
+#evening .section-heading::after {
+  background: linear-gradient(90deg, var(--purple-mid), var(--purple-light));
+}
+
+#evening .section-body { color: rgba(220,205,255,0.85); }
+#evening .section-body strong { color: var(--purple-star); }
+
+/* Evening stars background */
+.evening-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.eve-star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: eve-twinkle var(--dur, 4s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes eve-twinkle {
+  0%, 100% { opacity: var(--a, 0.3); transform: scale(1); }
+  50%       { opacity: var(--b, 1);   transform: scale(1.5); }
+}
+
+/* Purple nebula blobs */
+.nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: nebula-drift var(--dur, 20s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+@keyframes nebula-drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(var(--tx, 30px), var(--ty, -20px)) scale(1.1); }
+}
+
+/* ============================================================
+   PULL QUOTES
+   ============================================================ */
+.pull-quote {
+  position: relative;
+  padding: 32px 40px;
+  margin: 50px 0;
+  border-left: 3px solid var(--gold-mid);
+  background: rgba(200,144,42,0.06);
+}
+
+.pull-quote::before {
+  content: '\201C';
+  font-family: var(--font-serif);
+  font-size: 120px;
+  line-height: 0;
+  position: absolute;
+  top: 60px;
+  left: 12px;
+  color: var(--gold-mid);
+  opacity: 0.3;
+}
+
+.pull-quote p {
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-style: italic;
+  color: var(--gold-deep);
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}
+
+#afternoon .pull-quote {
+  border-left-color: var(--gold-pale);
+  background: rgba(255,240,160,0.08);
+}
+#afternoon .pull-quote p { color: var(--gold-pale); }
+#afternoon .pull-quote::before { color: var(--gold-pale); }
+
+#evening .pull-quote {
+  border-left-color: var(--purple-light);
+  background: rgba(155,114,232,0.06);
+}
+#evening .pull-quote p { color: var(--purple-star); }
+#evening .pull-quote::before { color: var(--purple-star); }
+
+/* ============================================================
+   LOCATION TAGS / PLACE CHIPS
+   ============================================================ */
+.place-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 40px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1px solid;
+  cursor: default;
+  transition: all 0.3s ease;
+}
+
+.chip-morning {
+  border-color: rgba(200,144,42,0.5);
+  color: var(--gold-deep);
+  background: rgba(200,144,42,0.1);
+}
+.chip-morning:hover {
+  background: rgba(200,144,42,0.2);
+  border-color: var(--gold-mid);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(200,144,42,0.2);
+}
+
+.chip-afternoon {
+  border-color: rgba(253,232,160,0.4);
+  color: var(--gold-pale);
+  background: rgba(253,232,160,0.08);
+}
+.chip-afternoon:hover {
+  background: rgba(253,232,160,0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(253,232,160,0.15);
+}
+
+.chip-evening {
+  border-color: rgba(155,114,232,0.4);
+  color: var(--purple-star);
+  background: rgba(155,114,232,0.08);
+}
+.chip-evening:hover {
+  background: rgba(155,114,232,0.15);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(155,114,232,0.2);
+}
+
+/* ============================================================
+   DECORATIVE CORNER ORNAMENTS
+   ============================================================ */
+.corner-ornament {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  pointer-events: none;
+}
+.corner-ornament.tl { top: 20px; left: 20px; border-top: 2px solid; border-left: 2px solid; }
+.corner-ornament.tr { top: 20px; right: 20px; border-top: 2px solid; border-right: 2px solid; }
+.corner-ornament.bl { bottom: 20px; left: 20px; border-bottom: 2px solid; border-left: 2px solid; }
+.corner-ornament.br { bottom: 20px; right: 20px; border-bottom: 2px solid; border-right: 2px solid; }
+
+.corner-ornament.gold { border-color: rgba(200,144,42,0.25); }
+.corner-ornament.purple { border-color: rgba(155,114,232,0.25); }
+
+/* ============================================================
+   ANIMATED BACKGROUND ELEMENTS
+   ============================================================ */
+/* Metro sprite animation */
+.metro-sprite {
+  position: absolute;
+  bottom: 12%;
+  left: -200px;
+  z-index: 5;
+  animation: metro-pass 14s linear infinite;
+}
+@keyframes metro-pass {
+  from { left: -200px; }
+  to   { left: calc(100% + 50px); }
+}
+
+/* Sand dunes wind lines */
+.wind-line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,144,42,0.3), transparent);
+  animation: wind-blow var(--dur, 6s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes wind-blow {
+  0%   { transform: translateX(-100px); opacity: 0; }
+  20%  { opacity: 1; }
+  80%  { opacity: 1; }
+  100% { transform: translateX(100px); opacity: 0; }
+}
+
+/* Shooting stars (evening) */
+.shooting-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 4px 1px white;
+  animation: shoot var(--dur, 6s) ease-in-out var(--delay, 0s) infinite;
+  opacity: 0;
+}
+@keyframes shoot {
+  0%   { opacity: 0; transform: translate(0, 0); }
+  5%   { opacity: 1; }
+  50%  { opacity: 0; transform: translate(var(--dx, -200px), var(--dy, 120px)); }
+  100% { opacity: 0; transform: translate(var(--dx, -200px), var(--dy, 120px)); }
+}
+.shooting-star::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.8));
+  transform-origin: right center;
+}
+
+/* ============================================================
+   FLOATING ICON SPRITES
+   ============================================================ */
+.float-icon {
+  position: absolute;
+  z-index: 3;
+  animation: icon-float var(--dur, 8s) ease-in-out var(--delay, 0s) infinite alternate;
+  opacity: 0.7;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+}
+@keyframes icon-float {
+  from { transform: translateY(0) rotate(var(--rot-from, -3deg)); }
+  to   { transform: translateY(var(--ty, -20px)) rotate(var(--rot-to, 3deg)); }
+}
+
+/* ============================================================
+   TRANSITION BANDS
+   ============================================================ */
+.transition-band {
+  height: 120px;
+  position: relative;
+}
+
+.band-morning-afternoon {
+  background: linear-gradient(180deg, #7A3808 0%, #C4700A 50%, #D4850A 100%);
+}
+
+.band-afternoon-evening {
+  background: linear-gradient(180deg, #6A2E06 0%, #3D1540 50%, #4A2060 100%);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer {
+  background: #040006;
+  padding: 80px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(155,114,232,0.2);
+}
+
+footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 100%, rgba(74,32,96,0.3) 0%, transparent 100%);
+}
+
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 28px;
+  letter-spacing: 8px;
+  color: var(--gold-light);
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-tagline {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-style: italic;
+  color: rgba(155,114,232,0.6);
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  list-style: none;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-links a {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(200,144,42,0.6);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--gold-light); }
+
+.footer-copyright {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(155,114,232,0.3);
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   SCROLL ANIMATIONS
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal-left.revealed { opacity: 1; transform: translateX(0); }
+.reveal-right {
+  opacity: 0;
+  transform: translateX(50px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal-right.revealed { opacity: 1; transform: translateX(0); }
+
+/* Delay utilities */
+.delay-1 { transition-delay: 0.1s; }
+.delay-2 { transition-delay: 0.2s; }
+.delay-3 { transition-delay: 0.35s; }
+.delay-4 { transition-delay: 0.5s; }
+
+/* ============================================================
+   INTERACTIVE HOVER ON SPRITE PANELS
+   ============================================================ */
+.sprite-panel {
+  transform: perspective(800px) rotateY(0deg);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  box-shadow: var(--shadow-deep);
+}
+.sprite-panel:hover {
+  transform: perspective(800px) rotateY(-4deg) scale(1.02);
+  box-shadow: 0 30px 100px rgba(139,94,26,0.4);
+}
+
+#evening .sprite-panel:hover {
+  box-shadow: 0 30px 100px rgba(155,114,232,0.4);
+}
+
+/* ============================================================
+   CAMEL WALK ANIMATION
+   ============================================================ */
+.camel-walk {
+  position: absolute;
+  bottom: 8%;
+  animation: camel-stroll 20s linear var(--delay, 0s) infinite;
+  z-index: 4;
+}
+@keyframes camel-stroll {
+  from { right: -150px; }
+  to   { right: calc(100% + 150px); }
+}
+
+/* ============================================================
+   CITYSCAPE WINDOW LIGHTS
+   ============================================================ */
+.window-light {
+  animation: window-blink var(--dur, 4s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes window-blink {
+  0%, 100% { opacity: var(--min, 0.3); }
+  50%       { opacity: var(--max, 0.9); }
+}
+
+/* ============================================================
+   TIME INDICATOR BADGE
+   ============================================================ */
+.time-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  border-radius: 50px;
+  margin-bottom: 28px;
+}
+
+.time-badge-morning {
+  background: rgba(245,192,64,0.15);
+  border: 1px solid rgba(245,192,64,0.35);
+}
+.time-badge-afternoon {
+  background: rgba(253,216,120,0.12);
+  border: 1px solid rgba(253,216,120,0.3);
+}
+.time-badge-evening {
+  background: rgba(155,114,232,0.12);
+  border: 1px solid rgba(155,114,232,0.3);
+}
+
+.time-badge-label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.time-badge-morning .time-badge-label { color: var(--gold-mid); }
+.time-badge-afternoon .time-badge-label { color: var(--gold-pale); }
+.time-badge-evening .time-badge-label { color: var(--purple-star); }
+
+/* ============================================================
+   STAT CALLOUTS
+   ============================================================ */
+.stat-row {
+  display: flex;
+  gap: 32px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.stat-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-num {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1;
+}
+
+.stat-label {
+  font-family: var(--font-display);
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.stat-morning .stat-num { color: var(--gold-deep); }
+.stat-morning .stat-label { color: var(--text-muted); }
+.stat-afternoon .stat-num { color: var(--gold-pale); }
+.stat-afternoon .stat-label { color: rgba(253,232,160,0.5); }
+.stat-evening .stat-num { color: var(--purple-star); }
+.stat-evening .stat-label { color: rgba(155,114,232,0.5); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 1100px) {
+  .section-layout { grid-template-columns: 1fr; gap: 50px; }
+  .section-layout.reverse { direction: ltr; }
+  .section-inner { padding: 80px 40px; }
+  .navbar { padding: 0 30px; }
+}
+
+@media (max-width: 700px) {
+  .navbar { padding: 0 20px; }
+  .nav-links { gap: 20px; }
+  .section-inner { padding: 60px 24px; }
+  .hero-title { font-size: 54px; }
+  .hero-title .word-uae { font-size: 72px; }
+  .stat-row { gap: 20px; }
+  .footer-links { gap: 20px; flex-wrap: wrap; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- Made by Lakshya Garg 8f -->
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<nav class="navbar">
+  <a class="nav-logo" href="#">
+    <div class="logo-dot"></div>
+    UAE
+  </a>
+  <ul class="nav-links">
+    <li><a href="#morning">Morning</a></li>
+    <li><a href="#afternoon">Afternoon</a></li>
+    <li><a href="#evening">Evening</a></li>
+  </ul>
+</nav>
+
+<!-- ============================================================
+     HERO
+     ============================================================ -->
+<section class="hero">
+  <div class="hero-sky"></div>
+  <div class="sun-glow"></div>
+  <div class="horizon-glow"></div>
+
+  <!-- Stars (fade out as dawn breaks) -->
+  <div class="stars-layer" id="hero-stars"></div>
+
+  <!-- Floating particles -->
+  <div class="particles" id="hero-particles"></div>
+
+  <!-- Dubai Skyline SVG -->
+  <div class="skyline-wrapper">
+    <svg class="skyline-svg" viewBox="0 0 1600 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="bldg-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#1A1008" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#2A1A0A" stop-opacity="1"/>
+        </linearGradient>
+        <linearGradient id="bldg-lit" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3A2810" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#2A1808" stop-opacity="1"/>
+        </linearGradient>
+        <radialGradient id="window-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#F5D060" stop-opacity="1"/>
+          <stop offset="100%" stop-color="#C8902A" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Background buildings (far) -->
+      <rect x="0" y="280" width="80" height="120" rx="1" fill="url(#bldg-grad)" opacity="0.5"/>
+      <rect x="10" y="260" width="50" height="140" rx="1" fill="url(#bldg-grad)" opacity="0.5"/>
+      <rect x="90" y="250" width="60" height="150" rx="1" fill="url(#bldg-grad)" opacity="0.55"/>
+      <rect x="100" y="230" width="30" height="170" rx="1" fill="url(#bldg-grad)" opacity="0.55"/>
+      <rect x="170" y="260" width="70" height="140" rx="1" fill="url(#bldg-grad)" opacity="0.5"/>
+      <rect x="250" y="240" width="50" height="160" rx="1" fill="url(#bldg-grad)" opacity="0.55"/>
+      <rect x="310" y="220" width="40" height="180" rx="1" fill="url(#bldg-grad)" opacity="0.6"/>
+
+      <!-- Mid buildings -->
+      <rect x="50" y="210" width="90" height="190" rx="1" fill="url(#bldg-lit)" opacity="0.75"/>
+      <rect x="65" y="190" width="55" height="210" rx="1" fill="url(#bldg-lit)" opacity="0.75"/>
+      <rect x="180" y="200" width="80" height="200" rx="1" fill="url(#bldg-lit)" opacity="0.75"/>
+      <rect x="270" y="180" width="60" height="220" rx="1" fill="url(#bldg-lit)" opacity="0.8"/>
+      <rect x="340" y="190" width="100" height="210" rx="1" fill="url(#bldg-lit)" opacity="0.8"/>
+      <rect x="460" y="210" width="70" height="190" rx="1" fill="url(#bldg-lit)" opacity="0.75"/>
+      <rect x="540" y="195" width="55" height="205" rx="1" fill="url(#bldg-lit)" opacity="0.75"/>
+
+      <!-- BURJ KHALIFA — CENTER SPRITE -->
+      <!-- Base tiers -->
+      <rect x="755" y="300" width="90" height="100" rx="1" fill="url(#bldg-lit)" opacity="0.9"/>
+      <rect x="765" y="260" width="70" height="140" rx="1" fill="url(#bldg-lit)" opacity="0.9"/>
+      <rect x="775" y="210" width="50" height="190" rx="1" fill="url(#bldg-lit)" opacity="0.9"/>
+      <rect x="783" y="150" width="34" height="250" rx="1" fill="url(#bldg-lit)" opacity="0.95"/>
+      <rect x="789" y="90" width="22" height="310" rx="1" fill="url(#bldg-lit)" opacity="1"/>
+      <rect x="795" y="30" width="10" height="370" rx="1" fill="url(#bldg-lit)" opacity="1"/>
+      <!-- Spire -->
+      <line x1="800" y1="0" x2="800" y2="40" stroke="#C8902A" stroke-width="2" opacity="0.8"/>
+      <!-- Spire glow -->
+      <circle cx="800" cy="3" r="3" fill="#F5D060" opacity="0.9" class="window-light" style="--dur:2s;--delay:0s;--min:0.5;--max:1"/>
+      <!-- Burj windows glow -->
+      <rect x="786" y="100" width="28" height="2" fill="#F5D060" opacity="0.3" class="window-light" style="--dur:3s;--delay:0.5s;--min:0.1;--max:0.5"/>
+      <rect x="780" y="160" width="40" height="2" fill="#F5D060" opacity="0.3" class="window-light" style="--dur:4s;--delay:1s;--min:0.1;--max:0.4"/>
+      <rect x="773" y="220" width="54" height="2" fill="#F5D060" opacity="0.25" class="window-light" style="--dur:5s;--delay:0.3s;--min:0.1;--max:0.4"/>
+      <rect x="766" y="270" width="68" height="2" fill="#F5D060" opacity="0.2" class="window-light" style="--dur:3.5s;--delay:0.8s;--min:0.1;--max:0.35"/>
+
+      <!-- Right skyline buildings -->
+      <rect x="880" y="230" width="80" height="170" rx="1" fill="url(#bldg-lit)" opacity="0.8"/>
+      <rect x="970" y="200" width="100" height="200" rx="1" fill="url(#bldg-lit)" opacity="0.8"/>
+      <rect x="900" y="180" width="60" height="220" rx="1" fill="url(#bldg-lit)" opacity="0.85"/>
+      <!-- Twisted tower right -->
+      <rect x="1080" y="160" width="55" height="240" rx="2" fill="url(#bldg-lit)" opacity="0.85"/>
+      <rect x="1090" y="140" width="35" height="260" rx="2" fill="url(#bldg-lit)" opacity="0.85"/>
+      <rect x="1098" y="110" width="20" height="290" rx="1" fill="url(#bldg-lit)" opacity="0.9"/>
+      <!-- More buildings right -->
+      <rect x="1150" y="195" width="90" height="205" rx="1" fill="url(#bldg-lit)" opacity="0.8"/>
+      <rect x="1160" y="175" width="60" height="225" rx="1" fill="url(#bldg-lit)" opacity="0.8"/>
+      <rect x="1260" y="210" width="75" height="190" rx="1" fill="url(#bldg-lit)" opacity="0.75"/>
+      <rect x="1350" y="230" width="60" height="170" rx="1" fill="url(#bldg-lit)" opacity="0.7"/>
+      <rect x="1420" y="250" width="80" height="150" rx="1" fill="url(#bldg-lit)" opacity="0.65"/>
+      <rect x="1510" y="260" width="90" height="140" rx="1" fill="url(#bldg-lit)" opacity="0.6"/>
+
+      <!-- Left curved tower (Emirates Towers style) -->
+      <rect x="600" y="150" width="60" height="250" rx="3" fill="url(#bldg-lit)" opacity="0.85"/>
+      <rect x="615" y="120" width="30" height="280" rx="2" fill="url(#bldg-lit)" opacity="0.9"/>
+      <line x1="630" y1="100" x2="630" y2="125" stroke="#C8902A" stroke-width="1.5" opacity="0.6"/>
+
+      <!-- Frame building (Dubai Frame style) -->
+      <rect x="410" y="180" width="15" height="220" rx="1" fill="url(#bldg-lit)" opacity="0.8"/>
+      <rect x="445" y="180" width="15" height="220" rx="1" fill="url(#bldg-lit)" opacity="0.8"/>
+      <rect x="410" y="180" width="50" height="15" rx="1" fill="url(#bldg-lit)" opacity="0.8"/>
+
+      <!-- Window sparkles scattered across buildings -->
+      <rect x="60" y="215" width="4" height="3" rx="0.5" fill="#F5D060" class="window-light" style="--dur:3s;--delay:0.2s;--min:0.1;--max:0.6" opacity="0.4"/>
+      <rect x="72" y="228" width="4" height="3" rx="0.5" fill="#F5D060" class="window-light" style="--dur:4s;--delay:0.5s;--min:0.1;--max:0.5" opacity="0.4"/>
+      <rect x="85" y="215" width="4" height="3" rx="0.5" fill="#F5D060" class="window-light" style="--dur:2.5s;--delay:1s;--min:0.1;--max:0.6" opacity="0.4"/>
+      <rect x="190" y="205" width="4" height="3" rx="0.5" fill="#F5D060" class="window-light" style="--dur:5s;--delay:0.7s;--min:0.1;--max:0.5" opacity="0.4"/>
+      <rect x="350" y="195" width="4" height="3" rx="0.5" fill="#F5D060" class="window-light" style="--dur:3.5s;--delay:0.3s;--min:0.1;--max:0.6" opacity="0.4"/>
+      <rect x="890" y="235" width="4" height="3" rx="0.5" fill="#F5D060" class="window-light" style="--dur:4s;--delay:0.6s;--min:0.1;--max:0.5" opacity="0.4"/>
+      <rect x="920" y="185" width="4" height="3" rx="0.5" fill="#F5D060" class="window-light" style="--dur:3s;--delay:1.2s;--min:0.1;--max:0.6" opacity="0.4"/>
+      <rect x="1090" y="165" width="4" height="3" rx="0.5" fill="#F5D060" class="window-light" style="--dur:2.8s;--delay:0.4s;--min:0.1;--max:0.6" opacity="0.4"/>
+      <rect x="1170" y="200" width="4" height="3" rx="0.5" fill="#F5D060" class="window-light" style="--dur:4.5s;--delay:0.9s;--min:0.1;--max:0.5" opacity="0.4"/>
+      <rect x="1380" y="240" width="4" height="3" rx="0.5" fill="#F5D060" class="window-light" style="--dur:3.2s;--delay:0.1s;--min:0.1;--max:0.6" opacity="0.4"/>
+
+      <!-- Ground -->
+      <rect x="0" y="395" width="1600" height="5" fill="#8B5E10" opacity="0.8"/>
+    </svg>
+
+    <!-- Metro sprite -->
+    <div class="metro-sprite">
+      <svg width="200" height="40" viewBox="0 0 200 40" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="8" width="200" height="24" rx="4" fill="#1A1008" stroke="#C8902A" stroke-width="1"/>
+        <rect x="4" y="12" width="18" height="14" rx="2" fill="#F5D060" opacity="0.6"/>
+        <rect x="26" y="12" width="18" height="14" rx="2" fill="#F5D060" opacity="0.6"/>
+        <rect x="48" y="12" width="18" height="14" rx="2" fill="#F5D060" opacity="0.5"/>
+        <rect x="100" y="12" width="18" height="14" rx="2" fill="#F5D060" opacity="0.6"/>
+        <rect x="122" y="12" width="18" height="14" rx="2" fill="#F5D060" opacity="0.6"/>
+        <rect x="144" y="12" width="18" height="14" rx="2" fill="#F5D060" opacity="0.5"/>
+        <rect x="166" y="12" width="18" height="14" rx="2" fill="#F5D060" opacity="0.6"/>
+        <rect x="0" y="32" width="200" height="4" fill="#C8902A" opacity="0.3"/>
+        <circle cx="30" cy="36" r="4" fill="#4A3820"/>
+        <circle cx="30" cy="36" r="2" fill="#8B6840"/>
+        <circle cx="80" cy="36" r="4" fill="#4A3820"/>
+        <circle cx="80" cy="36" r="2" fill="#8B6840"/>
+        <circle cx="130" cy="36" r="4" fill="#4A3820"/>
+        <circle cx="130" cy="36" r="2" fill="#8B6840"/>
+        <circle cx="170" cy="36" r="4" fill="#4A3820"/>
+        <circle cx="170" cy="36" r="2" fill="#8B6840"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="ground-layer"></div>
+  <div class="road-layer"><div class="road-line"></div></div>
+
+  <!-- Hero text -->
+  <div class="hero-content">
+    <span class="hero-eyebrow">A journey through</span>
+    <h1 class="hero-title">
+      A Day in the
+      <span class="word-uae">UAE</span>
+    </h1>
+    <p class="hero-subtitle">Morning · Afternoon · Evening</p>
+    <div class="hero-divider"></div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+  <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); font-size: 14px; color: rgba(200, 144, 42, 0.7); font-family: var(--font-text); text-align: center;">Made by Lakshya Garg 8f</div>
+</section>
+
+
+<!-- ============================================================
+     MORNING SECTION
+     ============================================================ -->
+<section id="morning" class="blog-section">
+  <div class="morning-orbs" aria-hidden="true">
+    <div class="morning-orb" style="width:400px;height:400px;top:-100px;left:-100px;background:rgba(245,192,64,0.15);--dur:12s;--tx:30px;--ty:-30px"></div>
+    <div class="morning-orb" style="width:300px;height:300px;top:40%;right:-80px;background:rgba(200,144,42,0.12);--dur:16s;--tx:-20px;--ty:20px"></div>
+    <div class="morning-orb" style="width:200px;height:200px;bottom:10%;left:30%;background:rgba(245,215,120,0.1);--dur:10s;--tx:15px;--ty:-15px"></div>
+  </div>
+  <div class="corner-ornament tl gold"></div>
+  <div class="corner-ornament br gold"></div>
+  <div class="section-number" aria-hidden="true">01</div>
+
+  <div class="section-inner">
+    <div class="section-layout">
+      <!-- Text column -->
+      <div class="text-col">
+        <div class="reveal">
+          <div class="time-badge time-badge-morning">
+            <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="4" fill="#C8902A"/><line x1="7" y1="0" x2="7" y2="2" stroke="#C8902A" stroke-width="1.5"/><line x1="7" y1="12" x2="7" y2="14" stroke="#C8902A" stroke-width="1.5"/><line x1="0" y1="7" x2="2" y2="7" stroke="#C8902A" stroke-width="1.5"/><line x1="12" y1="7" x2="14" y2="7" stroke="#C8902A" stroke-width="1.5"/></svg>
+            <span class="time-badge-label">Morning — Dawn</span>
+          </div>
+        </div>
+
+        <div class="reveal delay-1">
+          <div class="section-label"><div class="section-label-line"></div>Part One</div>
+          <h2 class="section-heading">Dawn Behind<br>the Burj Khalifa</h2>
+        </div>
+
+        <div class="section-body reveal delay-2">
+          <p>Days in Dubai are amazing since they feel like entering the future. Dawn breaks behind the Burj Khalifa and shows this skyline into the horizon. The Dubai Metro runs smoothly between buildings, including Dubai Internet City.</p>
+          <p>Everything is fast, everything is modern and wherever you look there's a new building going up. It's not simply a city — Dubai has made it a vision of what the world could be, and you're right there at its peak.</p>
+        </div>
+
+        <div class="pull-quote reveal delay-3">
+          <p>It's not simply a city, Dubai has made it a vision of what the world could be.</p>
+        </div>
+
+        <div class="place-chips reveal delay-4">
+          <span class="chip chip-morning">
+            <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="4" r="3" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="5" y1="7" x2="5" y2="10" stroke="currentColor" stroke-width="1.2"/></svg>
+            Burj Khalifa
+          </span>
+          <span class="chip chip-morning">
+            <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="4" r="3" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="5" y1="7" x2="5" y2="10" stroke="currentColor" stroke-width="1.2"/></svg>
+            Dubai Metro
+          </span>
+          <span class="chip chip-morning">
+            <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="4" r="3" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="5" y1="7" x2="5" y2="10" stroke="currentColor" stroke-width="1.2"/></svg>
+            Internet City
+          </span>
+        </div>
+
+        <div class="stat-row reveal delay-4">
+          <div class="stat-block stat-morning">
+            <span class="stat-num">828m</span>
+            <span class="stat-label">Burj Khalifa</span>
+          </div>
+          <div class="stat-block stat-morning">
+            <span class="stat-num">75km</span>
+            <span class="stat-label">Metro Network</span>
+          </div>
+          <div class="stat-block stat-morning">
+            <span class="stat-num">#1</span>
+            <span class="stat-label">Tallest Building</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sprite panel -->
+      <div class="reveal-right">
+        <div class="sprite-panel">
+          <svg class="sprite-scene" viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sky-m" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1A0D04"/>
+                <stop offset="20%" stop-color="#7A3D10"/>
+                <stop offset="40%" stop-color="#C4640A"/>
+                <stop offset="60%" stop-color="#F5C040"/>
+                <stop offset="80%" stop-color="#FDE8A8"/>
+                <stop offset="100%" stop-color="#FFFAE0"/>
+              </linearGradient>
+              <radialGradient id="sun-m" cx="50%" cy="70%" r="40%">
+                <stop offset="0%" stop-color="#FFFDE0"/>
+                <stop offset="30%" stop-color="#FAE040" stop-opacity="0.9"/>
+                <stop offset="60%" stop-color="#F5B820" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#E8921A" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="ground-m" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C4924A"/>
+                <stop offset="100%" stop-color="#8B5E10"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Sky -->
+            <rect width="600" height="450" fill="url(#sky-m)"/>
+            <!-- Sun -->
+            <circle cx="300" cy="285" r="50" fill="url(#sun-m)" opacity="0.9"/>
+            <circle cx="300" cy="285" r="28" fill="#FFFDE0" opacity="0.8"/>
+
+            <!-- Far buildings -->
+            <rect x="0" y="300" width="55" height="150" fill="#1A1008" opacity="0.6"/>
+            <rect x="50" y="280" width="40" height="170" fill="#1A1008" opacity="0.6"/>
+            <rect x="520" y="290" width="80" height="160" fill="#1A1008" opacity="0.6"/>
+            <rect x="540" y="270" width="60" height="180" fill="#1A1008" opacity="0.6"/>
+
+            <!-- Left mid buildings -->
+            <rect x="30" y="240" width="60" height="210" fill="#241408" opacity="0.8"/>
+            <rect x="42" y="220" width="36" height="230" fill="#241408" opacity="0.8"/>
+            <rect x="100" y="250" width="70" height="200" fill="#2A1808" opacity="0.8"/>
+            <rect x="180" y="230" width="50" height="220" fill="#2A1808" opacity="0.85"/>
+            <rect x="190" y="200" width="30" height="250" fill="#2A1808" opacity="0.85"/>
+
+            <!-- BURJ KHALIFA center sprite -->
+            <rect x="272" y="340" width="56" height="110" fill="#2A1808" opacity="0.95"/>
+            <rect x="280" y="300" width="40" height="150" fill="#2A1808" opacity="0.95"/>
+            <rect x="286" y="250" width="28" height="200" fill="#2A1808" opacity="1"/>
+            <rect x="291" y="180" width="18" height="270" fill="#241408" opacity="1"/>
+            <rect x="295" y="100" width="10" height="350" fill="#201008" opacity="1"/>
+            <rect x="298" y="40" width="4" height="410" fill="#1C0C06" opacity="1"/>
+            <!-- Spire -->
+            <line x1="300" y1="5" x2="300" y2="50" stroke="#C8902A" stroke-width="2.5" opacity="0.9"/>
+            <circle cx="300" cy="6" r="3" fill="#F5D060" class="window-light" style="--dur:2s;--delay:0;--min:0.6;--max:1"/>
+            <!-- Windows -->
+            <rect x="293" y="110" width="14" height="1.5" fill="#F5D060" opacity="0.4" class="window-light" style="--dur:3s;--delay:0.4s;--min:0.2;--max:0.7"/>
+            <rect x="288" y="170" width="24" height="1.5" fill="#F5D060" opacity="0.35" class="window-light" style="--dur:4s;--delay:0.8s;--min:0.15;--max:0.5"/>
+            <rect x="282" y="230" width="36" height="1.5" fill="#F5D060" opacity="0.3" class="window-light" style="--dur:3.5s;--delay:0.2s;--min:0.1;--max:0.45"/>
+            <rect x="275" y="280" width="50" height="1.5" fill="#F5D060" opacity="0.25" class="window-light" style="--dur:5s;--delay:0.6s;--min:0.1;--max:0.4"/>
+
+            <!-- Right buildings -->
+            <rect x="370" y="240" width="65" height="210" fill="#2A1808" opacity="0.85"/>
+            <rect x="380" y="215" width="45" height="235" fill="#2A1808" opacity="0.85"/>
+            <rect x="445" y="255" width="70" height="195" fill="#241408" opacity="0.8"/>
+            <rect x="460" y="230" width="40" height="220" fill="#241408" opacity="0.8"/>
+
+            <!-- Window lights scattered -->
+            <rect x="45" y="245" width="5" height="3" rx="0.5" fill="#F5D060" class="window-light" style="--dur:3.2s;--delay:0.3s;--min:0.1;--max:0.7" opacity="0.5"/>
+            <rect x="58" y="258" width="5" height="3" rx="0.5" fill="#F5D060" class="window-light" style="--dur:4s;--delay:0.9s;--min:0.1;--max:0.6" opacity="0.5"/>
+            <rect x="112" y="260" width="5" height="3" rx="0.5" fill="#F5D060" class="window-light" style="--dur:2.8s;--delay:0.5s;--min:0.1;--max:0.7" opacity="0.5"/>
+            <rect x="390" y="225" width="5" height="3" rx="0.5" fill="#F5D060" class="window-light" style="--dur:3.5s;--delay:1s;--min:0.1;--max:0.6" opacity="0.5"/>
+            <rect x="460" y="240" width="5" height="3" rx="0.5" fill="#F5D060" class="window-light" style="--dur:4.5s;--delay:0.2s;--min:0.1;--max:0.7" opacity="0.5"/>
+
+            <!-- Horizon glow -->
+            <ellipse cx="300" cy="370" rx="250" ry="60" fill="#F5C040" opacity="0.15"/>
+
+            <!-- Ground -->
+            <rect x="0" y="400" width="600" height="50" fill="url(#ground-m)"/>
+
+            <!-- Road -->
+            <rect x="0" y="415" width="600" height="20" fill="#3A2810" opacity="0.9"/>
+            <rect x="0" y="423" width="600" height="2" fill="#C8902A" opacity="0.3"/>
+
+            <!-- Stars (still faintly visible) -->
+            <circle cx="80" cy="40" r="1.5" fill="white" opacity="0.5" class="window-light" style="--dur:3s;--delay:0s;--min:0.2;--max:0.7"/>
+            <circle cx="180" cy="20" r="1" fill="white" opacity="0.4" class="window-light" style="--dur:4s;--delay:0.5s;--min:0.1;--max:0.5"/>
+            <circle cx="440" cy="35" r="1.5" fill="white" opacity="0.5" class="window-light" style="--dur:2.5s;--delay:0.8s;--min:0.2;--max:0.6"/>
+            <circle cx="520" cy="15" r="1" fill="white" opacity="0.4" class="window-light" style="--dur:3.5s;--delay:0.3s;--min:0.1;--max:0.5"/>
+          </svg>
+          <div class="panel-caption"><span class="panel-caption-text">Dubai Skyline at Dawn</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Transition band -->
+<div class="transition-band band-morning-afternoon"></div>
+
+<!-- ============================================================
+     AFTERNOON SECTION
+     ============================================================ -->
+<section id="afternoon" class="blog-section">
+  <div class="heat-shimmer"></div>
+  <div class="corner-ornament tl gold" style="border-color:rgba(253,232,160,0.2)"></div>
+  <div class="corner-ornament br gold" style="border-color:rgba(253,232,160,0.2)"></div>
+  <div class="section-number" aria-hidden="true">02</div>
+
+  <div class="section-inner">
+    <div class="section-layout reverse">
+      <!-- Sprite panel -->
+      <div class="reveal-left">
+        <div class="sprite-panel">
+          <svg class="sprite-scene" viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sky-a" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1A4A8A"/>
+                <stop offset="30%" stop-color="#4A8AC4"/>
+                <stop offset="60%" stop-color="#D4780A"/>
+                <stop offset="100%" stop-color="#8B3E08"/>
+              </linearGradient>
+              <radialGradient id="sun-a" cx="50%" cy="35%" r="35%">
+                <stop offset="0%" stop-color="#FFFDE0"/>
+                <stop offset="25%" stop-color="#FAE040" stop-opacity="0.85"/>
+                <stop offset="60%" stop-color="#F5B820" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#E89220" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="mtn-l" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#7A5030"/>
+                <stop offset="100%" stop-color="#4A2810"/>
+              </linearGradient>
+              <linearGradient id="mtn-r" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8B6040"/>
+                <stop offset="100%" stop-color="#5A3018"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Sky -->
+            <rect width="600" height="450" fill="url(#sky-a)"/>
+            <!-- Sun -->
+            <circle cx="300" cy="150" r="55" fill="url(#sun-a)"/>
+            <circle cx="300" cy="150" r="32" fill="#FFFDE0" opacity="0.85"/>
+
+            <!-- Mountains left -->
+            <polygon points="0,450 0,280 80,190 180,280 260,230 320,300 0,450" fill="url(#mtn-l)"/>
+            <polygon points="0,450 40,300 120,220 200,300 280,250 340,310 0,450" fill="#8B5A30" opacity="0.7"/>
+            <!-- Mountain snow caps -->
+            <polygon points="80,190 92,210 68,210" fill="white" opacity="0.15"/>
+            <polygon points="260,230 272,248 248,248" fill="white" opacity="0.1"/>
+
+            <!-- Mountains right -->
+            <polygon points="600,450 600,270 520,185 420,270 340,220 280,300 600,450" fill="url(#mtn-r)"/>
+            <polygon points="600,450 560,290 480,200 380,290 300,240 260,310 600,450" fill="#9A6840" opacity="0.6"/>
+            <!-- Snow cap right -->
+            <polygon points="520,185 534,207 506,207" fill="white" opacity="0.12"/>
+
+            <!-- Yas Island — Rollercoaster loop sprite (center) -->
+            <!-- Track ground -->
+            <rect x="200" y="390" width="200" height="12" rx="3" fill="#3A2010" opacity="0.9"/>
+            <!-- Main loop -->
+            <circle cx="300" cy="320" r="65" fill="none" stroke="#C8902A" stroke-width="6" opacity="0.8"/>
+            <!-- Track supports -->
+            <line x1="238" y1="380" x2="235" y2="400" stroke="#8B5E10" stroke-width="4"/>
+            <line x1="362" y1="380" x2="365" y2="400" stroke="#8B5E10" stroke-width="4"/>
+            <!-- Loop highlight -->
+            <circle cx="300" cy="320" r="65" fill="none" stroke="#F5D060" stroke-width="1.5" opacity="0.3"/>
+            <!-- Coaster cart on loop -->
+            <g transform="rotate(-30, 300, 320)">
+              <rect x="347" y="313" width="22" height="12" rx="3" fill="#E8921A" stroke="#F5D060" stroke-width="1"/>
+              <circle cx="350" cy="325" r="3" fill="#2A1808"/>
+              <circle cx="366" cy="325" r="3" fill="#2A1808"/>
+            </g>
+            <!-- Speed lines from coaster -->
+            <line x1="350" y1="265" x2="330" y2="258" stroke="#F5D060" stroke-width="1.5" opacity="0.5"/>
+            <line x1="355" y1="272" x2="340" y2="266" stroke="#F5D060" stroke-width="1" opacity="0.35"/>
+
+            <!-- Warner Bros logo building hint -->
+            <rect x="420" y="330" width="80" height="60" rx="3" fill="#2A1408" opacity="0.8"/>
+            <rect x="430" y="320" width="60" height="20" rx="2" fill="#3A2010" opacity="0.8"/>
+            <!-- Shield -->
+            <path d="M453,330 L453,345 L460,350 L467,345 L467,330 Z" fill="#1A4A8A" opacity="0.7"/>
+            <text x="455" y="343" fill="#F5D060" font-size="8" font-family="serif" font-weight="bold" text-anchor="middle">WB</text>
+
+            <!-- Water park splash (left) -->
+            <ellipse cx="120" cy="390" rx="50" ry="20" fill="#2A5A8A" opacity="0.5"/>
+            <!-- Slide -->
+            <path d="M90,340 Q110,380 130,390" fill="none" stroke="#4A8ABE" stroke-width="5" opacity="0.7"/>
+            <path d="M95,340 Q115,380 135,390" fill="none" stroke="#6AAAD8" stroke-width="3" opacity="0.5"/>
+
+            <!-- Palm trees -->
+            <rect x="170" y="360" width="6" height="50" fill="#3A2010"/>
+            <ellipse cx="173" cy="360" rx="22" ry="10" fill="#2A6A18" opacity="0.8" transform="rotate(-20,173,360)"/>
+            <ellipse cx="173" cy="360" rx="22" ry="10" fill="#2A6A18" opacity="0.8" transform="rotate(20,173,360)"/>
+            <ellipse cx="173" cy="360" rx="18" ry="8" fill="#2A6A18" opacity="0.6" transform="rotate(60,173,360)"/>
+
+            <rect x="450" y="355" width="5" height="45" fill="#3A2010"/>
+            <ellipse cx="453" cy="355" rx="18" ry="8" fill="#2A6A18" opacity="0.8" transform="rotate(-15,453,355)"/>
+            <ellipse cx="453" cy="355" rx="18" ry="8" fill="#2A6A18" opacity="0.8" transform="rotate(25,453,355)"/>
+
+            <!-- Heat haze lines -->
+            <line x1="0" y1="380" x2="600" y2="380" stroke="#F5C040" stroke-width="0.5" opacity="0.1"/>
+            <line x1="0" y1="370" x2="600" y2="370" stroke="#F5C040" stroke-width="0.5" opacity="0.07"/>
+
+            <!-- Ground -->
+            <rect x="0" y="410" width="600" height="40" fill="#8B4A08" opacity="0.9"/>
+            <rect x="0" y="408" width="600" height="4" fill="#C8702A" opacity="0.5"/>
+          </svg>
+          <div class="panel-caption"><span class="panel-caption-text">Yas Island & Hatta Mountains</span></div>
+        </div>
+      </div>
+
+      <!-- Text column -->
+      <div class="text-col">
+        <div class="reveal">
+          <div class="time-badge time-badge-afternoon">
+            <svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="5" fill="none" stroke="#C8A040" stroke-width="1.5"/><line x1="7" y1="2" x2="7" y2="7" stroke="#C8A040" stroke-width="1.5"/><line x1="7" y1="7" x2="10" y2="9" stroke="#C8A040" stroke-width="1.5"/></svg>
+            <span class="time-badge-label">Afternoon — Peak</span>
+          </div>
+        </div>
+
+        <div class="reveal delay-1">
+          <div class="section-label" style="color:rgba(253,232,160,0.5)"><div class="section-label-line" style="background:var(--gold-pale)"></div>Part Two</div>
+          <h2 class="section-heading">Thrills, Mountains<br>& Adventure</h2>
+        </div>
+
+        <div class="section-body reveal delay-2">
+          <p>In the afternoon Dubai reaches its <strong>peak.</strong> If you wish you may find yourself at Yas Island and be covered by rollercoasters, waterparks and thrill rides at attractions like Warner Bros. World Abu Dhabi.</p>
+          <p>But for a break from the rides, make your way out to Ras Al Khaimah or Hatta, where there are rocky mountains instead of skyscrapers. Here you climb, here you explore. It's crazy how a country can go from high-tech fun to pure rock climbing adventure in a matter of just hours.</p>
+        </div>
+
+        <div class="pull-quote reveal delay-3">
+          <p>From high-tech thrills to mountain peaks — all in the same extraordinary afternoon.</p>
+        </div>
+
+        <div class="place-chips reveal delay-4">
+          <span class="chip chip-afternoon">
+            <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="4" r="3" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="5" y1="7" x2="5" y2="10" stroke="currentColor" stroke-width="1.2"/></svg>
+            Yas Island
+          </span>
+          <span class="chip chip-afternoon">
+            <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="4" r="3" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="5" y1="7" x2="5" y2="10" stroke="currentColor" stroke-width="1.2"/></svg>
+            Warner Bros. World
+          </span>
+          <span class="chip chip-afternoon">
+            <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="4" r="3" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="5" y1="7" x2="5" y2="10" stroke="currentColor" stroke-width="1.2"/></svg>
+            Ras Al Khaimah
+          </span>
+          <span class="chip chip-afternoon">
+            <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="4" r="3" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="5" y1="7" x2="5" y2="10" stroke="currentColor" stroke-width="1.2"/></svg>
+            Hatta
+          </span>
+        </div>
+
+        <div class="stat-row reveal delay-4">
+          <div class="stat-block stat-afternoon">
+            <span class="stat-num">40°</span>
+            <span class="stat-label">Peak Summer Heat</span>
+          </div>
+          <div class="stat-block stat-afternoon">
+            <span class="stat-num">1934m</span>
+            <span class="stat-label">Jebel Jais Peak</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Transition band -->
+<div class="transition-band band-afternoon-evening"></div>
+
+<!-- ============================================================
+     EVENING SECTION
+     ============================================================ -->
+<section id="evening" class="blog-section">
+  <!-- Stars background -->
+  <div class="evening-stars" id="evening-stars-bg"></div>
+
+  <!-- Nebula blobs -->
+  <div class="nebula" style="width:500px;height:300px;top:-50px;right:-100px;background:rgba(74,44,138,0.2);--dur:22s;--tx:-40px;--ty:30px;--delay:0s"></div>
+  <div class="nebula" style="width:400px;height:400px;bottom:10%;left:-80px;background:rgba(45,27,94,0.25);--dur:18s;--tx:30px;--ty:-20px;--delay:3s"></div>
+  <div class="nebula" style="width:300px;height:200px;top:40%;right:20%;background:rgba(123,82,194,0.1);--dur:25s;--tx:-20px;--ty:15px;--delay:6s"></div>
+
+  <!-- Shooting stars -->
+  <div class="shooting-star" style="top:10%;right:20%;--dur:7s;--delay:2s;--dx:-240px;--dy:140px"></div>
+  <div class="shooting-star" style="top:15%;right:40%;--dur:9s;--delay:5s;--dx:-300px;--dy:180px"></div>
+  <div class="shooting-star" style="top:8%;right:60%;--dur:6s;--delay:8s;--dx:-200px;--dy:120px"></div>
+
+  <!-- Camel silhouette walk -->
+  <div class="camel-walk" style="--delay:0s">
+    <svg width="120" height="70" viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#1A0A02" opacity="0.7">
+        <ellipse cx="60" cy="42" rx="38" ry="16"/>
+        <ellipse cx="42" cy="30" rx="14" ry="13"/>
+        <ellipse cx="68" cy="24" rx="11" ry="15"/>
+        <!-- humps -->
+        <ellipse cx="55" cy="24" rx="12" ry="10"/>
+        <ellipse cx="74" cy="20" rx="9" ry="8"/>
+        <!-- head -->
+        <ellipse cx="35" cy="22" rx="9" ry="11"/>
+        <!-- legs -->
+        <rect x="28" y="56" width="8" height="20" rx="3"/>
+        <rect x="44" y="56" width="8" height="20" rx="3"/>
+        <rect x="66" y="56" width="8" height="20" rx="3"/>
+        <rect x="82" y="56" width="8" height="20" rx="3"/>
+        <!-- tail -->
+        <path d="M98,38 Q108,30 105,25" fill="none" stroke="#1A0A02" stroke-width="3"/>
+      </g>
+    </svg>
+  </div>
+  <div class="camel-walk" style="--delay:10s">
+    <svg width="80" height="50" viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg" opacity="0.5">
+      <g fill="#180802" opacity="0.6">
+        <ellipse cx="60" cy="42" rx="38" ry="16"/>
+        <ellipse cx="42" cy="30" rx="14" ry="13"/>
+        <ellipse cx="68" cy="24" rx="11" ry="15"/>
+        <ellipse cx="55" cy="24" rx="12" ry="10"/>
+        <ellipse cx="74" cy="20" rx="9" ry="8"/>
+        <ellipse cx="35" cy="22" rx="9" ry="11"/>
+        <rect x="28" y="56" width="8" height="20" rx="3"/>
+        <rect x="44" y="56" width="8" height="20" rx="3"/>
+        <rect x="66" y="56" width="8" height="20" rx="3"/>
+        <rect x="82" y="56" width="8" height="20" rx="3"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="corner-ornament tl purple"></div>
+  <div class="corner-ornament br purple"></div>
+  <div class="section-number" aria-hidden="true">03</div>
+
+  <div class="section-inner">
+    <div class="section-layout">
+      <!-- Text column -->
+      <div class="text-col">
+        <div class="reveal">
+          <div class="time-badge time-badge-evening">
+            <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7,1 A6,6 0 1 0 13,7 A5,5 0 1 1 7,1Z" fill="#9B72E8"/></svg>
+            <span class="time-badge-label">Evening — Dusk</span>
+          </div>
+        </div>
+
+        <div class="reveal delay-1">
+          <div class="section-label"><div class="section-label-line"></div>Part Three</div>
+          <h2 class="section-heading">Golden Dunes<br>Under Purple Skies</h2>
+        </div>
+
+        <div class="section-body reveal delay-2">
+          <p>Everything changes at night. Far out into the desert past Dubai, the bright lights of the city go away and the country appears to be traveling back in time. Golden dunes extend to the horizon and camels walk quietly across the sands as they have for centuries.</p>
+          <p>The sky fades orange, then into a purplish color. These are two of the UAE at its most elemental and hushed and cultural, rich with heritage. An oasis on a fast modern day, a simple moment that is magical and as I am telling you this all has deep roots which are centuries past the day of your life.</p>
+        </div>
+
+        <div class="pull-quote reveal delay-3">
+          <p>A simple moment that is magical — with roots stretching centuries into the desert past.</p>
+        </div>
+
+        <div class="place-chips reveal delay-4">
+          <span class="chip chip-evening">
+            <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="4" r="3" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="5" y1="7" x2="5" y2="10" stroke="currentColor" stroke-width="1.2"/></svg>
+            Arabian Desert
+          </span>
+          <span class="chip chip-evening">
+            <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="4" r="3" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="5" y1="7" x2="5" y2="10" stroke="currentColor" stroke-width="1.2"/></svg>
+            Desert Safari
+          </span>
+          <span class="chip chip-evening">
+            <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="4" r="3" fill="none" stroke="currentColor" stroke-width="1.2"/><line x1="5" y1="7" x2="5" y2="10" stroke="currentColor" stroke-width="1.2"/></svg>
+            Heritage Village
+          </span>
+        </div>
+
+        <div class="stat-row reveal delay-4">
+          <div class="stat-block stat-evening">
+            <span class="stat-num">1971</span>
+            <span class="stat-label">UAE Founded</span>
+          </div>
+          <div class="stat-block stat-evening">
+            <span class="stat-num">3500+</span>
+            <span class="stat-label">Years of Heritage</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sprite panel -->
+      <div class="reveal-right">
+        <div class="sprite-panel">
+          <svg class="sprite-scene" viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sky-e" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#04000A"/>
+                <stop offset="20%" stop-color="#0D0520"/>
+                <stop offset="40%" stop-color="#1E0A38"/>
+                <stop offset="60%" stop-color="#4A2060"/>
+                <stop offset="75%" stop-color="#8B3E10"/>
+                <stop offset="88%" stop-color="#C4600A"/>
+                <stop offset="100%" stop-color="#D4780A"/>
+              </linearGradient>
+              <linearGradient id="dune1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#C4902A"/>
+                <stop offset="100%" stop-color="#8B5E10"/>
+              </linearGradient>
+              <linearGradient id="dune2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#A47018"/>
+                <stop offset="100%" stop-color="#6A3E0A"/>
+              </linearGradient>
+              <radialGradient id="moon-g" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#F5E8B0"/>
+                <stop offset="70%" stop-color="#E8C870"/>
+                <stop offset="100%" stop-color="#C89820"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Sky -->
+            <rect width="600" height="450" fill="url(#sky-e)"/>
+
+            <!-- Moon -->
+            <circle cx="480" cy="80" r="38" fill="url(#moon-g)" opacity="0.95"/>
+            <!-- Moon crescent shadow -->
+            <circle cx="496" cy="72" r="34" fill="#1E0A38" opacity="0.6"/>
+            <!-- Moon glow -->
+            <circle cx="480" cy="80" r="55" fill="#E8C870" opacity="0.06" filter="blur(8px)"/>
+
+            <!-- Stars scattered -->
+            <circle cx="50" cy="30" r="1.5" fill="white" class="window-light" style="--dur:3s;--delay:0;--min:0.3;--max:1" opacity="0.7"/>
+            <circle cx="110" cy="15" r="1" fill="white" class="window-light" style="--dur:4s;--delay:0.5s;--min:0.2;--max:0.9" opacity="0.6"/>
+            <circle cx="180" cy="40" r="2" fill="white" class="window-light" style="--dur:2.5s;--delay:0.3s;--min:0.3;--max:1" opacity="0.8"/>
+            <circle cx="240" cy="20" r="1" fill="white" class="window-light" style="--dur:5s;--delay:0.8s;--min:0.2;--max:0.8" opacity="0.6"/>
+            <circle cx="310" cy="35" r="1.5" fill="white" class="window-light" style="--dur:3.5s;--delay:0.2s;--min:0.3;--max:1" opacity="0.7"/>
+            <circle cx="360" cy="10" r="1" fill="white" class="window-light" style="--dur:4.5s;--delay:1s;--min:0.2;--max:0.9" opacity="0.65"/>
+            <circle cx="400" cy="50" r="2" fill="white" class="window-light" style="--dur:3s;--delay:0.4s;--min:0.3;--max:1" opacity="0.75"/>
+            <circle cx="80" cy="60" r="1" fill="white" class="window-light" style="--dur:6s;--delay:0.7s;--min:0.2;--max:0.8" opacity="0.5"/>
+            <circle cx="150" cy="80" r="1.5" fill="white" class="window-light" style="--dur:2.8s;--delay:1.2s;--min:0.3;--max:1" opacity="0.7"/>
+            <circle cx="270" cy="60" r="1" fill="white" class="window-light" style="--dur:4s;--delay:0.9s;--min:0.2;--max:0.8" opacity="0.55"/>
+            <circle cx="520" cy="30" r="1.5" fill="white" class="window-light" style="--dur:3.2s;--delay:0.1s;--min:0.3;--max:1" opacity="0.7"/>
+            <circle cx="565" cy="55" r="1" fill="white" class="window-light" style="--dur:5s;--delay:0.6s;--min:0.2;--max:0.9" opacity="0.6"/>
+            <!-- Larger stars -->
+            <circle cx="30" cy="80" r="2.5" fill="white" class="window-light" style="--dur:2.5s;--delay:0.3s;--min:0.4;--max:1" opacity="0.9"/>
+            <circle cx="200" cy="55" r="2" fill="#FFE080" class="window-light" style="--dur:3s;--delay:0.7s;--min:0.4;--max:1" opacity="0.85"/>
+            <circle cx="420" cy="20" r="2.5" fill="#FFE080" class="window-light" style="--dur:4s;--delay:1s;--min:0.5;--max:1" opacity="0.9"/>
+
+            <!-- City glow on horizon (distant Dubai) -->
+            <ellipse cx="100" cy="300" rx="120" ry="25" fill="#F5C040" opacity="0.12"/>
+            <!-- Tiny city silhouette -->
+            <rect x="30" y="284" width="12" height="20" fill="#1A1008" opacity="0.4"/>
+            <rect x="46" y="278" width="8" height="26" fill="#1A1008" opacity="0.4"/>
+            <rect x="58" y="272" width="5" height="32" fill="#1A1008" opacity="0.4"/>
+            <rect x="67" y="280" width="10" height="24" fill="#1A1008" opacity="0.4"/>
+            <rect x="150" y="282" width="10" height="22" fill="#1A1008" opacity="0.4"/>
+            <rect x="165" y="276" width="7" height="28" fill="#1A1008" opacity="0.4"/>
+
+            <!-- Large dunes back -->
+            <ellipse cx="0" cy="450" rx="280" ry="130" fill="url(#dune2)" opacity="0.8"/>
+            <ellipse cx="600" cy="450" rx="280" ry="120" fill="url(#dune2)" opacity="0.8"/>
+            <ellipse cx="300" cy="450" rx="320" ry="100" fill="#A47018" opacity="0.7"/>
+
+            <!-- Large dunes front -->
+            <ellipse cx="150" cy="460" rx="240" ry="120" fill="url(#dune1)"/>
+            <ellipse cx="450" cy="460" rx="240" ry="115" fill="url(#dune1)"/>
+            <ellipse cx="300" cy="460" rx="280" ry="100" fill="#C4902A" opacity="0.8"/>
+
+            <!-- Dune texture lines -->
+            <path d="M50,390 Q150,370 300,380 Q420,388 550,372" fill="none" stroke="#D4A030" stroke-width="1.5" opacity="0.3"/>
+            <path d="M0,410 Q100,395 250,400 Q380,405 600,390" fill="none" stroke="#C8902A" stroke-width="1" opacity="0.2"/>
+
+            <!-- Foreground dune -->
+            <ellipse cx="300" cy="470" rx="350" ry="80" fill="#8B5E10"/>
+
+            <!-- Camel silhouette center -->
+            <g transform="translate(260, 355)" fill="#0D0602" opacity="0.85">
+              <ellipse cx="50" cy="35" rx="38" ry="14"/>
+              <ellipse cx="32" cy="24" rx="13" ry="12"/>
+              <ellipse cx="56" cy="18" rx="10" ry="13"/>
+              <ellipse cx="44" cy="18" rx="11" ry="9"/>
+              <ellipse cx="62" cy="14" rx="8" ry="7"/>
+              <ellipse cx="25" cy="16" rx="8" ry="10"/>
+              <rect x="20" y="47" width="7" height="18" rx="2"/>
+              <rect x="34" y="47" width="7" height="18" rx="2"/>
+              <rect x="56" y="47" width="7" height="18" rx="2"/>
+              <rect x="70" y="47" width="7" height="18" rx="2"/>
+              <path d="M88,30 Q96,24 94,20" fill="none" stroke="#0D0602" stroke-width="2.5"/>
+            </g>
+
+            <!-- Campfire glow (small) -->
+            <ellipse cx="490" cy="390" rx="20" ry="6" fill="#F5C040" opacity="0.15"/>
+            <ellipse cx="490" cy="392" rx="12" ry="4" fill="#E8901A" opacity="0.2"/>
+            <line x1="488" y1="392" x2="486" y2="378" stroke="#F5C040" stroke-width="2" opacity="0.5"/>
+            <line x1="490" y1="392" x2="490" y2="375" stroke="#E8901A" stroke-width="2.5" opacity="0.5"/>
+            <line x1="492" y1="392" x2="494" y2="379" stroke="#F5C040" stroke-width="2" opacity="0.5"/>
+
+            <!-- Tent silhouette -->
+            <polygon points="480,392 510,392 495,375" fill="#180802" opacity="0.8"/>
+            <line x1="495" y1="375" x2="495" y2="368" stroke="#3A2010" stroke-width="1.5" opacity="0.7"/>
+          </svg>
+          <div class="panel-caption"><span class="panel-caption-text">Arabian Desert at Dusk</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer>
+  <div class="footer-logo">UAE</div>
+  <p class="footer-tagline">Where the future meets the eternal desert</p>
+  <ul class="footer-links">
+    <li><a href="#morning">Morning</a></li>
+    <li><a href="#afternoon">Afternoon</a></li>
+    <li><a href="#evening">Evening</a></li>
+  </ul>
+  <p class="footer-copyright">A Day in the UAE &nbsp;·&nbsp; Dubai, United Arab Emirates</p>
+  <p style="margin-top: 20px; font-size: 14px; color: rgba(200, 144, 42, 0.8);">Made by Lakshya Garg 8f</p>
+</footer>
+
+
+<script>
+/* ============================================================
+   GENERATE HERO STARS
+   ============================================================ */
+const heroStars = document.getElementById('hero-stars');
+for (let i = 0; i < 80; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 2.5 + 0.5;
+  s.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random() * 100}%;
+    top:${Math.random() * 55}%;
+    --dur:${2 + Math.random() * 4}s;
+    --delay:${Math.random() * 3}s;
+    --min-op:${0.1 + Math.random() * 0.2};
+    --max-op:${0.5 + Math.random() * 0.5};
+    opacity:${0.3 + Math.random() * 0.3};
+  `;
+  heroStars.appendChild(s);
+}
+
+/* ============================================================
+   GENERATE HERO PARTICLES
+   ============================================================ */
+const particles = document.getElementById('hero-particles');
+for (let i = 0; i < 18; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random() * 6 + 2;
+  p.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random() * 100}%;
+    top:${40 + Math.random() * 50}%;
+    --dur:${6 + Math.random() * 8}s;
+    --delay:${Math.random() * 5}s;
+    opacity:${0.2 + Math.random() * 0.5};
+  `;
+  particles.appendChild(p);
+}
+
+/* ============================================================
+   GENERATE EVENING STARS BACKGROUND
+   ============================================================ */
+const evStars = document.getElementById('evening-stars-bg');
+for (let i = 0; i < 160; i++) {
+  const s = document.createElement('div');
+  s.className = 'eve-star';
+  const size = Math.random() * 2.5 + 0.5;
+  s.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random() * 100}%;
+    top:${Math.random() * 60}%;
+    --dur:${2 + Math.random() * 5}s;
+    --delay:${Math.random() * 4}s;
+    --a:${0.1 + Math.random() * 0.2};
+    --b:${0.6 + Math.random() * 0.4};
+  `;
+  evStars.appendChild(s);
+}
+
+/* ============================================================
+   SCROLL REVEAL
+   ============================================================ */
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+function checkReveal() {
+  const winH = window.innerHeight;
+  revealEls.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < winH * 0.88) {
+      el.classList.add('revealed');
+    }
+  });
+}
+
+window.addEventListener('scroll', checkReveal, { passive: true });
+window.addEventListener('resize', checkReveal);
+checkReveal();
+
+/* ============================================================
+   NAVBAR SCROLL EFFECT
+   ============================================================ */
+const navbar = document.querySelector('.navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 80) {
+    navbar.style.background = 'rgba(8,4,0,0.97)';
+    navbar.style.borderBottomColor = 'rgba(200,144,42,0.5)';
+  } else {
+    navbar.style.background = '';
+    navbar.style.borderBottomColor = '';
+  }
+}, { passive: true });
+
+/* ============================================================
+   ACTIVE NAV LINK ON SCROLL
+   ============================================================ */
+const sections = ['morning','afternoon','evening'];
+const links = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(id => {
+    const sec = document.getElementById(id);
+    if (sec && window.scrollY >= sec.offsetTop - 200) current = id;
+  });
+  links.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current
+      ? 'rgba(232,184,75,1)'
+      : '';
+  });
+}, { passive: true });
+
+/* ============================================================
+   SPRITE PANEL PARALLAX (subtle)
+   ============================================================ */
+const spritePanels = document.querySelectorAll('.sprite-panel');
+window.addEventListener('scroll', () => {
+  spritePanels.forEach(panel => {
+    const rect = panel.getBoundingClientRect();
+    const center = rect.top + rect.height / 2 - window.innerHeight / 2;
+    panel.querySelector('svg').style.transform =
+      `translateY(${center * 0.05}px)`;
+  });
+}, { passive: true });
+</script>
+
+<!-- Made by Lakshya Garg 8f -->
+
+</body>
+</html>
